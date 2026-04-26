@@ -48,12 +48,35 @@ What's shipped, what's planned. Last reviewed 2026-04-26.
 - `/admin/contributors` for grant/revoke
 - ADMIN role changes deliberately UI-blocked (psql-only)
 
+### v0.8 — admin security hardening
+- Edge middleware gating `/admin/*` and `/api/admin/*` before any rendering or DB query runs
+- NextAuth `signIn` callback refusing OAuth auto-link onto pre-seeded elevated-role rows (closes a takeover path on Google's `allowDangerousEmailAccountLinking`)
+- Explicit malformed-Authorization-header rejection in both `requireAdmin` and `requireContributor`
+- Seed script now creates the admin email at `role=USER` (non-destructive on re-runs) so the new guard doesn't trip the legitimate first sign-in
+
+### v0.9 — MCP server
+- Stdio Model Context Protocol server in `mcp-server/`
+- 9 tools: `list_topics`, `create_topic`, `list_tags`, `create_tag`, `list_schemas`, `create_schema`, `list_problems`, `get_problem`, `create_problem`
+- Forced DRAFT on `create_problem` (the input schema omits `status`; the handler hardcodes it) — AI-authored content always lands in the admin review queue
+- Localhost-only `http://` enforcement on the API base URL; HTTPS required for any other host
+- 5xx upstream messages logged to stderr but masked from MCP clients (no path/stack-trace leakage)
+- Reuses the existing Bearer-key auth path; no new API endpoints
+
 ### Infrastructure
-- E2E test harness with Playwright (30 tests, ~2s)
+- E2E test harness with Playwright (40+ tests, ~2s)
+- End-to-end MCP harness at `scripts/mcp-e2e-test.mjs` (seeds API key → drives all 9 tools over stdio → cleans up)
 - CI gating every PR (Postgres service container, build + tests)
 - Project guide for AI contributors at `CLAUDE.md`
 
 ## Planned
+
+### MCP v2 — write-side expansion
+- `create_article`, `update_article`, `submit_article` — article authoring tools
+- `update_problem`, `archive_problem`, `publish_problem` — currently editable only via admin UI after the AI lands a DRAFT
+- `validate_problem` — pre-flight that runs `solutionSql` against `schemaInline` and surfaces row mismatches before persistence
+- HTTP/SSE remote MCP transport — today's stdio requires a local install; remote MCP would let it run as a Vercel route
+- Extract `mcp-server/` to its own npm package (`@datalearn/mcp`) once external collaborators need it
+
 
 ### Learn v2 — ByteByteGo-format support
 The biggest unblocker for high-quality learning content.

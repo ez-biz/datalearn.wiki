@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [For Contributors](For-Contributors)
 - [For Admins](For-Admins)
+- [MCP Server](MCP-Server)
 - [FAQ](FAQ)
 - [Roadmap](Roadmap)
 
@@ -19,4 +20,5 @@
 
 - [`docs/API.md`](https://github.com/ez-biz/datalearn/blob/main/docs/API.md)
 - [`docs/ADMIN.md`](https://github.com/ez-biz/datalearn/blob/main/docs/ADMIN.md)
+- [`mcp-server/README.md`](https://github.com/ez-biz/datalearn/blob/main/mcp-server/README.md)
 - [`CLAUDE.md`](https://github.com/ez-biz/datalearn/blob/main/CLAUDE.md)
